@@ -51,17 +51,44 @@ bool Cadena::operator==(Cadena& c) {
 	return texto == c.texto;
 }
 
+bool Cadena::operator!=(Cadena& c) {
+	return texto != c.texto;
+}
+
+bool Cadena::operator<(Cadena& c) {
+	return texto < c.texto;
+}
+
+bool Cadena::operator>(Cadena& c) {
+	return texto > c.texto;
+}
+
+bool Cadena::operator<=(Cadena& c) {
+	return texto <= c.texto;
+}
+
+bool Cadena::operator>=(Cadena& c) {
+	return texto >= c.texto;
+}
+
 int main() {
 	Cadena c1, c2;
 	int opcion;
 
 	do {
+		cout << endl;
 		cout << "1. Ingresar cadenas" << endl;
 		cout << "2. Concatenar cadenas" << endl;
 		cout << "3. Comparar cadenas" << endl;
+		cout << "4. Determinar la longitud" << endl;
+		cout << "5. Salir" << endl;
 		cout << "Elija una opcion: ";
-		cin >> opcion;
-		cin.ignore();
+
+		if (!(cin >> opcion)) {
+			cin.clear();
+			opcion = 0;
+		}
+		cin.ignore(1000, '\n');
 
 		switch (opcion) {
 			case 1:
@@ -74,11 +101,25 @@ int main() {
 				cout << "Concatenacion: " << c1 + c2 << endl;
 				break;
 			case 3:
-				cout << "Son iguales: " << ((c1 == c2) ? "Si" : "No") << endl;
+				cout << "c1 == c2: " << ((c1 == c2) ? "Si" : "No") << endl;
+				cout << "c1 != c2: " << ((c1 != c2) ? "Si" : "No") << endl;
+				cout << "c1 < c2: " << ((c1 < c2) ? "Si" : "No") << endl;
+				cout << "c1 > c2: " << ((c1 > c2) ? "Si" : "No") << endl;
+				cout << "c1 <= c2: " << ((c1 <= c2) ? "Si" : "No") << endl;
+				cout << "c1 >= c2: " << ((c1 >= c2) ? "Si" : "No") << endl;
 				break;
+			case 4:
+				cout << "Longitud de c1: " << c1.longitud() << endl;
+				cout << "Longitud de c2: " << c2.longitud() << endl;
+				break;
+			case 5:
+				cout << "Saliendo..." << endl;
+				break;
+			default:
+				cout << "Opcion invalida." << endl;
 		}
 
-	} while (opcion != 3);
+	} while (opcion != 5);
 
 	return 0;
 }
