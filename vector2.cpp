@@ -19,6 +19,7 @@ class Vector {
 		Vector& operator-=(Vector& v);
 
 		friend ostream& operator<<(ostream& os, Vector v);
+		friend istream& operator>>(istream& is, Vector& v);
 };
 
 Vector::Vector(float x, float y) : x(x), y(y) {
@@ -59,6 +60,11 @@ Vector& Vector::operator-=(Vector& v) {
 ostream& operator<<(ostream& os, Vector v) {
 	os << "(" << v.x << ", " << v.y << ")";
 	return os;
+}
+
+istream& operator>>(istream& is, Vector& v) {
+	is >> v.x >> v.y;
+	return is;
 }
 
 int main() {
