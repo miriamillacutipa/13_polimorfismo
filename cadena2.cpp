@@ -71,6 +71,17 @@ bool Cadena::operator>=(Cadena& c) {
 	return texto >= c.texto;
 }
 
+bool Cadena::operator!() {
+	return texto.empty();
+}
+
+char Cadena::operator[](int i) {
+	if (i < 0 || i >= (int)texto.length()) {
+		return '\0';
+	}
+	return texto[i];
+}
+
 int main() {
 	Cadena c1, c2;
 	int opcion;
