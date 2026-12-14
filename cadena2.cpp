@@ -126,14 +126,27 @@ int main() {
 				cout << "c2 esta vacia: " << ((!c2) ? "Si" : "No") << endl;
 				break;
 			case 5: {
-				int i;
+				int cual, i;
+				cout << "Elija la cadena (1 o 2): ";
+				cin >> cual;
 				cout << "Ingrese el indice (empieza en 0): ";
 				cin >> i;
 				cin.ignore(1000, '\n');
-				if (i < 0 || i >= c1.longitud()) {
-					cout << "Indice no valido" << endl;
+
+				if (cual == 1) {
+					if (i < 0 || i >= c1.longitud()) {
+						cout << "Indice no valido" << endl;
+					} else {
+						cout << "c1[" << i << "] = " << c1[i] << endl;
+					}
+				} else if (cual == 2) {
+					if (i < 0 || i >= c2.longitud()) {
+						cout << "Indice no valido" << endl;
+					} else {
+						cout << "c2[" << i << "] = " << c2[i] << endl;
+					}
 				} else {
-					cout << "c1[" << i << "] = " << c1[i] << endl;
+					cout << "Cadena no valida" << endl;
 				}
 				break;
 			}
