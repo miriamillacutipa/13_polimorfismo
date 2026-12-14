@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 using namespace std;
 
 class Figura {
@@ -66,6 +67,40 @@ void Rectangulo::dibujar() {
 		cout << endl;
 	}
 }
+class Rombo : public Figura {
+	private:
+		float diagonalMayor;
+		float diagonalMenor;
+	public:
+		Rombo(float diagonalMayor, float diagonalMenor);
+		float area();
+		void mostrar();
+		void dibujar();
+};
+
+Rombo::Rombo(float diagonalMayor, float diagonalMenor) : diagonalMayor(diagonalMayor), diagonalMenor(diagonalMenor) {
+}
+float Rombo::area() {
+	return (diagonalMayor*diagonalMenor)/2;
+}
+void Rombo::mostrar() {
+	cout << "Rombo - diagonal mayor: " << diagonalMayor << ", diagonal menor: " << diagonalMenor
+	     << ", area: " << area() << endl;
+}
+void Rombo::dibujar() {
+	int n = diagonalMayor;
+	int medio = n/2;
+	for (int i=0; i<n; i++) {
+		int d = abs(i - medio);
+		for (int j=0; j<d; j++) {
+			cout << " ";
+		}
+		for (int j=0; j<n-2*d; j++) {
+			cout << "*";
+		}
+		cout << endl;
+	}
+}
 
 int main() {
 	Triangulo t(4, 4);
@@ -77,5 +112,10 @@ int main() {
 
 	r.mostrar();
 	r.dibujar();
+	cout << endl;
+	
+	Rombo ro(7, 5);
+	ro.mostrar();
+	ro.dibujar();
 	return 0;
 }
