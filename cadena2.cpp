@@ -91,8 +91,10 @@ int main() {
 		cout << "1. Ingresar cadenas" << endl;
 		cout << "2. Concatenar cadenas" << endl;
 		cout << "3. Comparar cadenas" << endl;
-		cout << "4. Determinar la longitud" << endl;
-		cout << "5. Salir" << endl;
+		cout << "4. Determinar si una cadena esta vacia" << endl;
+		cout << "5. Acceder a un caracter individual" << endl;
+		cout << "6. Determinar la longitud" << endl;
+		cout << "7. Salir" << endl;
 		cout << "Elija una opcion: ";
 
 		if (!(cin >> opcion)) {
@@ -120,17 +122,33 @@ int main() {
 				cout << "c1 >= c2: " << ((c1 >= c2) ? "Si" : "No") << endl;
 				break;
 			case 4:
+				cout << "c1 esta vacia: " << ((!c1) ? "Si" : "No") << endl;
+				cout << "c2 esta vacia: " << ((!c2) ? "Si" : "No") << endl;
+				break;
+			case 5: {
+				int i;
+				cout << "Ingrese el indice (empieza en 0): ";
+				cin >> i;
+				cin.ignore(1000, '\n');
+				if (i < 0 || i >= c1.longitud()) {
+					cout << "Indice no valido" << endl;
+				} else {
+					cout << "c1[" << i << "] = " << c1[i] << endl;
+				}
+				break;
+			}
+			case 6:
 				cout << "Longitud de c1: " << c1.longitud() << endl;
 				cout << "Longitud de c2: " << c2.longitud() << endl;
 				break;
-			case 5:
+			case 7:
 				cout << "Saliendo..." << endl;
 				break;
 			default:
 				cout << "Opcion invalida." << endl;
 		}
 
-	} while (opcion != 5);
+	} while (opcion != 7);
 
 	return 0;
 }
