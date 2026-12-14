@@ -134,7 +134,7 @@ int main() {
 				cin.ignore(1000, '\n');
 
 				if (cual == 1) {
-					if (i < 0 || i >= c1.longitud()) {
+					if (i <0 || i>= c1.longitud()) {
 						cout << "Indice no valido" << endl;
 					} else {
 						cout << "c1[" << i << "] = " << c1[i] << endl;
