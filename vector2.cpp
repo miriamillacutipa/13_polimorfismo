@@ -15,6 +15,9 @@ class Vector {
 		Vector operator*(float k);
 		float operator*(Vector& v);
 
+		Vector& operator+=(Vector& v);
+		Vector& operator-=(Vector& v);
+
 		friend ostream& operator<<(ostream& os, Vector v);
 };
 
@@ -39,6 +42,18 @@ Vector Vector::operator*(float k) {
 
 float Vector::operator*(Vector& v) {
 	return x*v.x + y*v.y;
+}
+
+Vector& Vector::operator+=(Vector& v) {
+	x += v.x;
+	y += v.y;
+	return *this;
+}
+
+Vector& Vector::operator-=(Vector& v) {
+	x -= v.x;
+	y -= v.y;
+	return *this;
 }
 
 ostream& operator<<(ostream& os, Vector v) {
